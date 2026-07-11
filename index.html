@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Gift For You ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="passcode-screen" class="screen">
+        <div class="lock-container">
+            <img class="heart-lock-img" src="heart_lock.png" alt="Lock">
+            <div class="passcode-title">From Nai For Benz</div>
+            <div class="passcode-subtitle">a little secret</div>
+        </div>
+        <div class="dots">
+            <div class="dot" id="dot-0"></div>
+            <div class="dot" id="dot-1"></div>
+            <div class="dot" id="dot-2"></div>
+            <div class="dot" id="dot-3"></div>
+            <div class="dot" id="dot-4"></div>
+            <div class="dot" id="dot-5"></div>
+        </div>
+        <div class="keypad">
+            <div class="key" onclick="pressKey(1)">1</div>
+            <div class="key" onclick="pressKey(2)">2</div>
+            <div class="key" onclick="pressKey(3)">3</div>
+            <div class="key" onclick="pressKey(4)">4</div>
+            <div class="key" onclick="pressKey(5)">5</div>
+            <div class="key" onclick="pressKey(6)">6</div>
+            <div class="key" onclick="pressKey(7)">7</div>
+            <div class="key" onclick="pressKey(8)">8</div>
+            <div class="key" onclick="pressKey(9)">9</div>
+            <div class="key"></div>
+            <div class="key" onclick="pressKey(0)">0</div>
+            <div class="key" onclick="deleteKey()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-delete" style="vertical-align: middle;"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0 -2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+            </div>
+        </div>
+    </div>
+
+    <div id="heart-screen" class="screen hidden" onclick="openEnvelope()">
+        <div class="heart-wrapper">
+            <div class="heart-subtitle">this is for you</div>
+            <div class="heart-graphic-container">
+                <img class="flower-heart-img" src="flower_heart.png" alt="Flower Heart">
+                <div class="heart-text-overlay">
+                    <span class="heart-label">FROM</span>
+                    <span class="heart-name">Nai</span>
+                    <span class="heart-label">FOR</span>
+                    <span class="heart-name">Benz</span>
+                </div>
+            </div>
+            <div class="click-hint">คลิกที่หัวใจเพื่อเปิดดูสิคะ ✨</div>
+        </div>
+    </div>
+
+    <div id="envelope-screen" class="screen hidden">
+        <div class="envelope-bg">
+            <div class="env-from-row">
+                <span class="env-label">FROM</span>
+                <span class="env-name">Nai</span>
+            </div>
+            <div class="envelope-wrapper" onclick="openGift()">
+                <div class="envelope-flap-container">
+                    <div class="env-flap" id="env-flap"></div>
+                    <img class="envelope-img" src="envelope.png" alt="Envelope" id="envelope-img">
+                    <div class="envelope-shine"></div>
+                </div>
+                <div class="open-hint">แตะเพื่อเปิดซองจดหมาย 💌</div>
+            </div>
+            <div class="env-for-row">
+                <span class="env-label">FOR</span>
+                <span class="env-name">Benz</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="bouquet-screen" class="screen hidden">
+        <div class="bouquet-container">
+            <img class="bg-envelope" src="watercolor_envelope.png" alt="Open Envelope">
+            <img class="bouquet-img" src="flower_bouquet.png" alt="Flower Bouquet">
+            <div id="sparkles-container" class="sparkles-container"></div>
+            
+            <button class="read-letter-btn" onclick="showMainLetter()">
+                <span>อ่านจดหมาย ✨</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            
+            <div class="next-circle-btn" onclick="showMainLetter()" title="อ่านจดหมาย">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-screen" class="screen hidden">
+        <!-- Overlay for 3D Greeting Card -->
+        <div id="letter-overlay" class="letter-overlay">
+            <div class="card-3d-container">
+                <div class="card-3d" id="card-3d" onclick="flipCard()">
+                    <!-- Front face -->
+                    <div class="card-side card-front">
+                        <img class="card-front-img" src="for_you_card.png" alt="For You Card">
+                        <div class="tap-hint">แตะเพื่อเปิดอ่านการ์ด ✨</div>
+                    </div>
+                    <!-- Back face -->
+                    <div class="card-side card-back" onclick="event.stopPropagation()">
+                        <div class="letter-card-content">
+                            <div class="letter-title">To Benz ❤️</div>
+                            <p class="letter-text">
+                                ขอบคุณที่ยังพูดคุยกันถึงแม้ตอนนี้ยังไม่ได้อยู่ด้วยกันเหมือนเดิมแต่ก่อนแต่อยากขอบคุณที่ยังคอยช่วยเหลือและให้กำลังใจและยังให้โอกาสถึงแม้จะต้องรอนานแค่ไหนแต่ผมจะรอนะ... 💕
+                            </p>
+                            <button class="close-card-btn" onclick="closeLetterOverlay(event)">
+                                <span>ดูเนื้อหาทั้งหมด 💖</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            
+            <div class="letter-envelope">
+                <div class="letter-title">To Benz ❤️</div>
+                <p class="letter-text">
+                    ขอบคุณที่ยังพูดคุยกันถึงแม้ตอนนี้ยังไม่ได้อยู่ด้วยกันเหมือนเดิมแต่ก่อนแต่อยากขอบคุณที่ยังคอยช่วยเหลือและให้กำลังใจและยังให้โอกาสถึงแม้จะต้องรอนานแค่ไหนแต่ผมจะรอนะ... 💕
+                </p>
+            </div>
+
+    <!-- Mini Music Player -->
+        <div class="music-player">
+
+    <img
+        class="album-cover"
+        src="https://img.youtube.com/vi/51JSBq_EZUs/hqdefault.jpg">
+
+    <div class="music-info">
+        <div class="music-title">
+            ขอโทษ
+        </div>
+
+        <div class="music-artist">
+            MAIYARAP
+        </div>
+    </div>
+
+    <button id="playBtn" onclick="toggleMusic()">
+        ▶
+    </button>
+
+            </div>
+
+                <!-- ซ่อน YouTube -->
+        <div style="width:0;height:0;overflow:hidden;">
+            <div id="player"></div>
+        </div>
+
+        <script src="https://www.youtube.com/iframe_api"></script>
+
+            <div class="polaroid-grid">
+                <div class="polaroid">
+                    <div class="scratch-container">
+                        <img class="polaroid-img" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400" alt="รูปคู่ 1">
+                        <canvas class="scratch-canvas"></canvas>
+                    </div>
+                </div>
+                <div class="polaroid">
+                    <div class="scratch-container">
+                        <img class="polaroid-img" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=400" alt="รูปคู่ 2">
+                        <canvas class="scratch-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="media-box">
+                <iframe width="100%" height="250" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="flower-curtain" class="curtain-container">
+        <div class="curtain-half curtain-left"></div>
+        <div class="curtain-half curtain-right"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
